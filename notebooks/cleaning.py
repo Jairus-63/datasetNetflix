@@ -9,14 +9,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_PATH = BASE_DIR / "data" / "netflix_titles.csv"
 CLEAN_PATH = BASE_DIR / "data" / "netflix_cleaned.csv"
 
-# ==========================================
+
 # 1. IMPORTATION DU CSV BRUT
-# ==========================================
+
 df = pd.read_csv(RAW_PATH, sep=";", encoding="utf-8")
 
-# ==========================================
+
 # 2. REPARATION DES LIGNES COUPEES (s8202 et s8420)
-# ==========================================
+
 lignes_cassees = df.index[~df["type"].isin(["Movie", "TV Show"])].tolist()
 nb_cols = len(df.columns)
 
@@ -45,40 +45,40 @@ for idx in lignes_cassees:
 # Supprimer les 2 lignes cassées maintenant que leur contenu est rapatrié
 df = df.drop(index=lignes_cassees).reset_index(drop=True)
 
-# ==========================================
+
 # 3. CORRECTION DU DECALAGE LOUIS C.K. (rating -> duration)
-# ==========================================
+
 masque_duree_dans_rating = df["duration"].isna() & df["rating"].str.contains("min", na=False)
 df.loc[masque_duree_dans_rating, "duration"] = df.loc[masque_duree_dans_rating, "rating"]
 df.loc[masque_duree_dans_rating, "rating"] = np.nan
 
-# ==========================================
+
 # 4. DOUBLONS ET NETTOYAGE TEXTUEL
-# ==========================================
+
 df = df.drop_duplicates(subset="show_id").copy()
 
 for col in df.columns:
     if pd.api.types.is_string_dtype(df[col]):
         df[col] = df[col].str.strip()
 
-# ==========================================
+
 # 5. TYPAGE DES DATES ET ANNEES
-# ==========================================
+
 df["release_year"] = pd.to_numeric(df["release_year"], errors="raise").astype("int64")
 df["date_added"] = pd.to_datetime(df["date_added"], format="mixed", errors="coerce")
 
 df["year_added"] = df["date_added"].dt.year.astype("Int64")
 df["month_added"] = df["date_added"].dt.month.astype("Int64")
 
-# ==========================================
+
 # 6. GESTION DES VALEURS MANQUANTES
-# ==========================================
+
 for col in ["director", "cast", "country", "rating"]:
     df[col] = df[col].fillna("Unknown")
 
-# ==========================================
+
 # 7. EXTRACTION DES VARIABLES ANALYTIQUES
-# ==========================================
+
 duree_numerique = pd.to_numeric(
     df["duration"].str.extract(r"(\d+)")[0],
     errors="coerce"
@@ -87,15 +87,15 @@ duree_numerique = pd.to_numeric(
 df["duration_minutes"] = duree_numerique.where(df["type"] == "Movie")
 df["seasons"] = duree_numerique.where(df["type"] == "TV Show")
 
-# ==========================================
+
 # 8. EXPORT DU DATASET NETTOYE
-# ==========================================
+
 df.to_csv(CLEAN_PATH, index=False, encoding="utf-8-sig")
 print(f"Dataset nettoyé sauvegardé dans : {CLEAN_PATH}\n")
 
-# ==========================================
+
 # 9. CONTROLE QUALITE FINAL
-# ==========================================
+
 print("=== DIMENSIONS ===")
 print(df.shape)
 
