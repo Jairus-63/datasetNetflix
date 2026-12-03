@@ -20,45 +20,33 @@ df = pd.read_csv(
 
 print("IMPORTATION REUSSIE !")
 
-# ==========================================
-# 2. APERCU DES DONNEES
-# ==========================================
 
+# 2. APERCU DES DONNEES
 print("\nAPERÇU DES DONNEES")
 print(df.head())
 
-# ==========================================
-# 3. DIMENSIONS DU DATASET
-# ==========================================
 
+# 3. DIMENSIONS DU DATASET
 print("\nDIMENSIONS DU DATASET")
 print(df.shape)
 
-# ==========================================
-# 4. INFORMATIONS GENERALES
-# ==========================================
 
+# 4. INFORMATIONS GENERALES
 print("\nINFORMATIONS GENERALES")
 df.info()
 
-# ==========================================
-# 5. VALEURS MANQUANTES
-# ==========================================
 
+# 5. VALEURS MANQUANTES
 print("\nVALEURS MANQUANTES")
 print(df.isnull().sum())
 
-# ==========================================
-# 6. DETECTION DES DOUBLONS
-# ==========================================
 
+# 6. DETECTION DES DOUBLONS
 print("\nNOMBRE DE DOUBLONS")
 print(df.duplicated().sum())
 
-# ==========================================
-# 7. REPARTITION FILMS / SERIES
-# ==========================================
 
+# 7. REPARTITION FILMS / SERIES
 print("\nREPARTITION DES CONTENUS")
 print(df["type"].value_counts())
 
