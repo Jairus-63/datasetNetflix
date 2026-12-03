@@ -3,9 +3,9 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# ==========================================
+
 # 0. CONFIGURATION DES CHEMINS
-# ==========================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_PATH = BASE_DIR / "data" / "netflix_titles.csv"
 OUTPUT_DIR = BASE_DIR / "outputs"
@@ -23,9 +23,9 @@ plt.rcParams["axes.spines.top"] = False
 plt.rcParams["axes.spines.right"] = False
 
 
-# ==========================================
+
 # 1. CHARGEMENT ET NETTOYAGE FIABLE
-# ==========================================
+
 def charger_et_nettoyer(raw_path: Path) -> pd.DataFrame:
     df = pd.read_csv(raw_path, sep=";", encoding="utf-8")
 
@@ -86,7 +86,7 @@ df = charger_et_nettoyer(RAW_PATH)
 df.to_csv(OUTPUT_DIR / "netflix_cleaned.csv", index=False, encoding="utf-8-sig")
 
 
-# ==========================================
+
 # 2. TABLES ANALYTIQUES (PAYS, GENRES, EVOLUTION)
 # ==========================================
 # Un titre peut avoir plusieurs pays/genres séparés par des virgules :
@@ -134,9 +134,9 @@ yearly_evolution = (
 yearly_evolution["Total"] = yearly_evolution["Movie"] + yearly_evolution["TV Show"]
 
 
-# ==========================================
+
 # 3. MODELISATION DES KPI METIER
-# ==========================================
+
 total_titles = df["show_id"].nunique()
 movies = df[df["type"] == "Movie"]
 shows = df[df["type"] == "TV Show"]
@@ -170,9 +170,8 @@ print("=== TABLE DES KPI NETFLIX ===")
 print(kpi_df.to_string(index=False))
 
 
-# ==========================================
+
 # 4. GRAPHIQUES DECISIONNELS (MATPLOTLIB)
-# ==========================================
 
 # Graphique 1 : Répartition Films vs Séries (Donut)
 fig, ax = plt.subplots(figsize=(7, 5))
@@ -264,9 +263,9 @@ plt.close()
 print(f"\n5 graphiques enregistrés dans : {CHARTS_DIR}")
 
 
-# ==========================================
+
 # 5. EXPORT DU CLASSEUR EXCEL POUR LE DASHBOARD
-# ==========================================
+
 excel_path = OUTPUT_DIR / "Netflix_Analysis.xlsx"
 
 # Préparation d'une copie avec date formatée proprement pour Excel
